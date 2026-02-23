@@ -25,3 +25,9 @@ This document serves as the foundational rulebook and growing knowledge base for
   - Initialized a Netlify-specific deployment pipeline (`netlify.toml` and `.github/workflows/netlify.yml`) specifically targeting the `client/dist` build output.
   - Linked and pushed the local `actionable-ideas` repository to `https://github.com/edwardunthank/actionable-ideas.git`.
 - **Learnings**: Different subdirectories inside `ai-operationals` map to different remote repositories and have completely independent build pipelines. The global version tracker has been incremented.
+
+### [v1.0.3] - Security Audit for Exposed Credentials
+- **Changes**:
+  - Executed a deep codebase search across all tracked repositories (`interactive-website` and `actionable-ideas`) checking for hardcoded `.env` files, `API_KEY`s, `secret`s, and `token`s.
+  - Verified no exposed keys were pushed to the public GitHub repositories. All authentication tokens utilized for deployment are mapped correctly via GitHub Secrets (`${{ secrets.NETLIFY_AUTH_TOKEN }}`).
+- **Learnings**: Maintaining strict separation between environment variables and source code continues to be a mandatory protocol for all agents going forward. None shall inject hardcoded secrets.
