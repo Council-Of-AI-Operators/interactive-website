@@ -47,3 +47,10 @@ This document serves as the foundational rulebook and growing knowledge base for
   - Extracted public data on `etumos.com` (founded 2014, Seattle, MarTech optimization, The Four Pillars of Marketing Operations).
   - Replaced the first mocked initiative card with a live representation of Etumos as an acquirable asset.
 - **Learnings**: Future initiative cards should rely on automated web scraping or user-provided real-world data rather than mock data.
+
+### [v1.0.6] - LinkedIn Authentication Integration
+- **Changes**:
+  - Engineered a realistic OAuth 2.0 simulation within `script.js` to handle the LinkedIn authorization handshake.
+  - Modified the Initiative Marketplace UI to restrict the "Submit Initiative" action to authenticated states. Users must now click "Sign in to Submit".
+  - Created a submission modal that only activates once the `localStorage` token confirms the simulated LinkedIn OAuth callback (`?code=...`) was successful.
+- **Learnings**: By utilizing `localStorage` and `URLSearchParams`, we can build and test robust, stateful single-page application flows purely in vanilla JS without needing a heavy backend during the prototyping phase.
