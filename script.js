@@ -9,7 +9,7 @@ const config = {
     particleCount: 150,
     connectionDistance: 120,
     mouseRadius: 150,
-    baseColor: 'rgba(255, 255, 255, ',
+    baseColor: 'rgba(171, 184, 195, ',
     velocityMultiplier: 0.5,
     minSize: 1,
     maxSize: 3,
@@ -156,7 +156,7 @@ function connectParticles() {
                 const opacityValue = 1 - (distance / mouse.radius);
                 // Highlight connections near mouse
                 ctx.beginPath();
-                ctx.strokeStyle = `rgba(0, 240, 255, ${opacityValue * 0.4})`;
+                ctx.strokeStyle = `rgba(6, 147, 227, ${opacityValue * 0.4})`;
                 ctx.lineWidth = 1.5;
                 ctx.moveTo(particles[i].x, particles[i].y);
                 ctx.lineTo(mouse.x, mouse.y);

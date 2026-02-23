@@ -1,20 +1,60 @@
+/* ============================================================
+   Etumos Foundation Template — Design Tokens & Base Styles
+   Clone this repo as the starting point for all new projects.
+   ============================================================ */
+
 :root {
-    --bg-dark: #070913;
-    --bg-gradient-start: #0B0F19;
-    --bg-gradient-end: #1A1A2E;
+    /* --- Etumos Brand Colors --- */
+    --brand-black: #000000;
+    --brand-white: #ffffff;
+    --brand-cyan: #0693e3;
+    --brand-purple: #9b51e0;
+    --brand-gray: #abb8c3;
+    --brand-dark-gray: #32373c;
 
-    --neon-blue: #00F0FF;
-    --neon-purple: #8B5CF6;
-    --neon-pink: #FF2E93;
+    /* --- Extended Palette --- */
+    --accent-red: #cf2e2e;
+    --accent-orange: #ff6900;
+    --accent-amber: #fcb900;
+    --accent-green: #00d084;
+    --accent-green-light: #7bdcb5;
+    --accent-cyan-light: #8ed1fc;
+    --accent-pink: #f78da7;
 
-    --text-primary: #FFFFFF;
-    --text-muted: #94A3B8;
+    /* --- Semantic Colors --- */
+    --bg-dark: #050507;
+    --bg-gradient-start: #080a10;
+    --bg-gradient-end: #111218;
+    --text-primary: var(--brand-white);
+    --text-muted: var(--brand-gray);
+    --glass-bg: rgba(8, 10, 16, 0.5);
+    --glass-border: rgba(255, 255, 255, 0.06);
+    --glass-glow: rgba(6, 147, 227, 0.12);
 
-    --glass-bg: rgba(15, 23, 42, 0.4);
-    --glass-border: rgba(255, 255, 255, 0.08);
-    --glass-glow: rgba(139, 92, 246, 0.15);
+    /* --- Etumos Gradients --- */
+    --gradient-brand: linear-gradient(135deg, rgba(6, 147, 227, 1), rgb(155, 81, 224));
+    --gradient-warm: linear-gradient(135deg, rgba(252, 185, 0, 1), rgba(255, 105, 0, 1));
+    --gradient-green: linear-gradient(135deg, rgb(122, 220, 180), rgb(0, 208, 130));
 
+    /* --- Typography (Etumos uses monospace accents) --- */
     --font-sans: 'Outfit', sans-serif;
+    --font-mono: Menlo, Consolas, Monaco, monospace;
+
+    /* --- Spacing Scale (Etumos) --- */
+    --space-20: 0.44rem;
+    --space-30: 0.67rem;
+    --space-40: 1rem;
+    --space-50: 1.5rem;
+    --space-60: 2.25rem;
+    --space-70: 3.38rem;
+    --space-80: 5.06rem;
+
+    /* --- Shadows (Etumos presets) --- */
+    --shadow-natural: 6px 6px 9px rgba(0, 0, 0, 0.2);
+    --shadow-deep: 12px 12px 50px rgba(0, 0, 0, 0.4);
+    --shadow-sharp: 6px 6px 0px rgba(0, 0, 0, 0.2);
+
+    /* --- Motion --- */
     --transition-slow: 0.5s cubic-bezier(0.4, 0, 0.2, 1);
     --transition-fast: 0.2s cubic-bezier(0.4, 0, 0.2, 1);
 }
@@ -32,7 +72,6 @@ body {
     min-height: 100vh;
     overflow-x: hidden;
     position: relative;
-    /* Ensure content stays above canvas */
     z-index: 1;
 }
 
@@ -44,7 +83,6 @@ body {
     height: 100%;
     z-index: -1;
     pointer-events: auto;
-    /* Let it capture mouse movements */
 }
 
 .hero-container {
@@ -54,7 +92,6 @@ body {
     align-items: center;
     padding: 2rem;
     pointer-events: none;
-    /* Let clicks pass through except where intended */
 }
 
 /* --- Glassmorphic Card --- */
@@ -67,20 +104,15 @@ body {
     padding: 4rem 3rem;
     max-width: 800px;
     text-align: center;
-    box-shadow: 0 30px 60px -10px rgba(0, 0, 0, 0.5),
-        inset 0 1px 0 rgba(255, 255, 255, 0.1);
+    box-shadow: var(--shadow-deep);
     position: relative;
     overflow: hidden;
     pointer-events: auto;
-    /* Re-enable clicks for the card */
-
-    /* Animation block */
     animation: fadeUp 1s var(--transition-slow) forwards;
     opacity: 0;
     transform: translateY(30px);
 }
 
-/* Subtle inner glow */
 .glass-card::before {
     content: '';
     position: absolute;
@@ -104,13 +136,14 @@ body {
     display: inline-block;
     padding: 0.5rem 1rem;
     margin-bottom: 1.5rem;
-    background: rgba(139, 92, 246, 0.1);
-    border: 1px solid rgba(139, 92, 246, 0.3);
-    border-radius: 100px;
-    color: var(--neon-purple);
-    font-size: 0.875rem;
+    background: rgba(6, 147, 227, 0.1);
+    border: 1px solid rgba(6, 147, 227, 0.3);
+    border-radius: 9999px;
+    color: var(--brand-cyan);
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
     font-weight: 600;
-    letter-spacing: 0.05em;
+    letter-spacing: 0.08em;
     text-transform: uppercase;
 }
 
@@ -123,7 +156,7 @@ body {
 }
 
 .highlight {
-    background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple), var(--neon-pink));
+    background: var(--gradient-brand);
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
@@ -141,7 +174,7 @@ body {
     font-weight: 300;
 }
 
-/* --- Buttons --- */
+/* --- Buttons (Etumos: pill-shaped, dark fill) --- */
 .action-group {
     display: flex;
     gap: 1.5rem;
@@ -151,22 +184,23 @@ body {
 
 .btn {
     font-family: inherit;
-    font-size: 1.125rem;
+    font-size: 1.125em;
     font-weight: 600;
-    padding: 1rem 2rem;
-    border-radius: 12px;
+    padding: calc(0.667em + 2px) calc(1.333em + 2px);
+    border-radius: 9999px;
     cursor: pointer;
     transition: all var(--transition-fast);
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    text-decoration: none;
 }
 
 .primary-btn {
-    background: var(--text-primary);
-    color: var(--bg-dark);
+    background: var(--brand-dark-gray);
+    color: var(--brand-white);
     border: none;
-    box-shadow: 0 0 20px rgba(255, 255, 255, 0.2);
+    box-shadow: var(--shadow-natural);
 }
 
 .primary-btn svg {
@@ -174,8 +208,9 @@ body {
 }
 
 .primary-btn:hover {
+    background: var(--brand-cyan);
     transform: translateY(-2px);
-    box-shadow: 0 0 30px rgba(255, 255, 255, 0.4);
+    box-shadow: 0 0 24px rgba(6, 147, 227, 0.4);
 }
 
 .primary-btn:hover svg {
@@ -190,7 +225,8 @@ body {
 
 .secondary-btn:hover {
     background: rgba(255, 255, 255, 0.05);
-    border-color: rgba(255, 255, 255, 0.2);
+    border-color: var(--brand-purple);
+    color: var(--brand-purple);
     transform: translateY(-2px);
 }
 
@@ -217,7 +253,8 @@ body {
 }
 
 .metric-item .label {
-    font-size: 0.875rem;
+    font-family: var(--font-mono);
+    font-size: 0.75rem;
     color: var(--text-muted);
     text-transform: uppercase;
     letter-spacing: 0.1em;
@@ -267,6 +304,7 @@ body {
     border-radius: 8px;
     padding: 0.5rem 0.75rem;
     color: var(--text-muted);
+    font-family: var(--font-mono);
     font-size: 0.75rem;
     font-weight: 600;
     letter-spacing: 0.05em;
@@ -280,9 +318,9 @@ body {
 }
 
 .version-badge:hover {
-    background: rgba(15, 23, 42, 0.7);
-    border-color: var(--neon-blue);
-    color: var(--neon-blue);
+    background: rgba(8, 10, 16, 0.7);
+    border-color: var(--brand-cyan);
+    color: var(--brand-cyan);
     transform: translateY(-2px);
 }
 
@@ -290,9 +328,9 @@ body {
     width: 6px;
     height: 6px;
     border-radius: 50%;
-    background: var(--neon-blue);
+    background: var(--brand-cyan);
     position: relative;
-    box-shadow: 0 0 8px var(--neon-blue);
+    box-shadow: 0 0 8px var(--brand-cyan);
 }
 
 .version-dot::after {
@@ -303,7 +341,7 @@ body {
     right: -2px;
     bottom: -2px;
     border-radius: 50%;
-    background: var(--neon-blue);
+    background: var(--brand-cyan);
     opacity: 0.4;
     animation: pulse 2s infinite;
 }
