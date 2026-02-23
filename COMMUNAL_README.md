@@ -18,3 +18,10 @@ This document serves as the foundational rulebook and growing knowledge base for
   - Added a `<div class="version-badge">` to `index.html` to reflect live version control state visually.
   - Positioned the badge perfectly in the bottom left corner according to the directives.
 - **Learnings**: By keeping a local `COMMUNAL_README.md`, future agents dropping into the context won't need the user to repeat the core philosophical rules (speed and autonomy) or technical rules (updating the version badge).
+
+### [v1.0.2] - Actionable Ideas CI/CD Pipeline
+- **Changes**:
+  - Investigated `actionable-ideas` directory and identified it as a Vite-based client/server repository.
+  - Initialized a Netlify-specific deployment pipeline (`netlify.toml` and `.github/workflows/netlify.yml`) specifically targeting the `client/dist` build output.
+  - Linked and pushed the local `actionable-ideas` repository to `https://github.com/edwardunthank/actionable-ideas.git`.
+- **Learnings**: Different subdirectories inside `ai-operationals` map to different remote repositories and have completely independent build pipelines. The global version tracker has been incremented.
