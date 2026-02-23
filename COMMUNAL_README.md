@@ -31,3 +31,19 @@ This document serves as the foundational rulebook and growing knowledge base for
   - Executed a deep codebase search across all tracked repositories (`interactive-website` and `actionable-ideas`) checking for hardcoded `.env` files, `API_KEY`s, `secret`s, and `token`s.
   - Verified no exposed keys were pushed to the public GitHub repositories. All authentication tokens utilized for deployment are mapped correctly via GitHub Secrets (`${{ secrets.NETLIFY_AUTH_TOKEN }}`).
 - **Learnings**: Maintaining strict separation between environment variables and source code continues to be a mandatory protocol for all agents going forward. None shall inject hardcoded secrets.
+
+### [v1.0.4] - Initiative Marketplace Scaffolding
+- **Changes**:
+  - Investigated `initiative-marketplace` directory.
+  - Cloned the base design system (CSS variables, header styles) directly from the `actionable-ideas` Vite React app.
+  - Built an entirely new static e-commerce portal utilizing purely vanilla HTML/CSS and minimal JavaScript.
+  - Handled the creation of Initiative Cards integrating all required business data points (Financials, IP, Handcuffs).
+  - Maintained compliance with the global tracking system by adding the `v1.0.4` visual badge.
+- **Learnings**: Different projects require flexible tech stacks but must maintain a unified visual design language across the portfolio. Pure HTML/CSS offers massive performance benefits for static marketplaces.
+
+### [v1.0.5] - Integrating Real-World Entities (Etumos)
+- **Changes**:
+  - Initiated web research routines targeting actual marketing operations consulting firms.
+  - Extracted public data on `etumos.com` (founded 2014, Seattle, MarTech optimization, The Four Pillars of Marketing Operations).
+  - Replaced the first mocked initiative card with a live representation of Etumos as an acquirable asset.
+- **Learnings**: Future initiative cards should rely on automated web scraping or user-provided real-world data rather than mock data.
